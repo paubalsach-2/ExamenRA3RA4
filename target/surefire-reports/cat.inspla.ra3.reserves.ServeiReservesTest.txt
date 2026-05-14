@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: cat.inspla.ra3.reserves.ServeiReservesTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in cat.inspla.ra3.reserves.ServeiReservesTest

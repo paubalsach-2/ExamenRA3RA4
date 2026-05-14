@@ -1,0 +1,33 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarrega el codi
+        uses: actions/checkout@v4
+
+      - name: Configura JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Executa proves
+        run: mvn -B test --no-transfer-progress
+
+      - name: Publica resultats de les proves
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: Resultats JUnit
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
