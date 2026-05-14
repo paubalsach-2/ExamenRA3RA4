@@ -24,10 +24,9 @@ jobs:
       - name: Executa proves
         run: mvn -B test --no-transfer-progress
 
-      - name: Publica resultats de les proves
-        uses: dorny/test-reporter@v1
+      - name: Desa els resultats de les proves
+        uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Resultats JUnit
-          path: target/surefire-reports/*.xml
-          reporter: java-junit
+          name: surefire-reports
+          path: target/surefire-reports/
